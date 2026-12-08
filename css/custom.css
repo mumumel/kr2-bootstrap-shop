@@ -1,16 +1,220 @@
+/* ===============================
+   1. Переменные проекта
+   =============================== */
+:root {
+  /* Основной акцент и его тёмный вариант */
+  --shop-primary: #0d6efd;
+  --shop-primary-dark: #0a58ca;
+
+  /* Скругления и тени */
+  --shop-radius: 0.75rem;
+  --shop-shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+  --shop-shadow-md: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.10);
+
+  /* Тайминг переходов */
+  --shop-transition: 0.2s ease-in-out;
+}
+
+/* ===============================
+   2. Базовые улучшения
+   =============================== */
 body {
-  min-height: 100vh;
+  /* Мягкий фон вместо чистого белого */
+  background-color: #f8f9fb;
+
+  /* Плавная прокрутка к якорям (#popular) */
+  scroll-behavior: smooth;
 }
 
-.placeholder-box {
-  min-height: 240px;
+/* Минимальная высота основной области */
+main {
+  min-height: 60vh;
 }
 
+/* ===============================
+   3. Навигация
+   =============================== */
+.navbar {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Активный пункт меню: усиление и подчёркивание */
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+
+.navbar .nav-link.active::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 4px;
+  background-color: var(--bs-primary);
+  border-radius: 2px;
+}
+
+/* ===============================
+   4. Карточки товаров
+   =============================== */
+.card {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--shop-radius);
+  transition: transform var(--shop-transition),
+              box-shadow var(--shop-transition);
+}
+
+/* Длинные названия не ломают выравнивание badge */
+.card-title {
+  line-height: 1.3;
+}
+
+/* Badge в карточке не растягивается */
+.card .badge {
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Цена: акцентный цвет и ровные цифры */
+.card .fw-bold.fs-5 {
+  color: var(--shop-primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===============================
+   5. Кнопки
+   =============================== */
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: transform 0.1s ease, box-shadow var(--shop-transition);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Заметный фокус для клавиатуры */
+.btn:focus-visible {
+  outline: 2px solid var(--shop-primary);
+  outline-offset: 2px;
+}
+
+/* ===============================
+   6. Placeholder-изображение (product.html)
+   =============================== */
 .placeholder-image {
   min-height: 320px;
+  border-radius: var(--shop-radius);
+  background-image: linear-gradient(
+    135deg,
+    #eef2f7 25%,
+    #e2e8f0 25%,
+    #e2e8f0 50%,
+    #eef2f7 50%,
+    #eef2f7 75%,
+    #e2e8f0 75%
+  );
+  background-size: 40px 40px;
+  color: var(--bs-secondary-color);
 }
 
-.card-img-top {
-  height: 180px;
-  object-fit: cover;
+/* ===============================
+   7. Формы
+   =============================== */
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--shop-primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Лёгкий акцент на label */
+.form-label {
+  font-weight: 500;
+  font-size: 0.925rem;
+}
+
+/* Размер текста у чекбокса согласия */
+.form-check-label {
+  font-size: 0.925rem;
+}
+
+/* ===============================
+   8. Модальное окно
+   =============================== */
+.modal-content {
+  border: none;
+  border-radius: var(--shop-radius);
+  box-shadow: var(--shop-shadow-md);
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ===============================
+   9. Alert и Accordion
+   =============================== */
+.alert {
+  border-radius: 0.5rem;
+  border-left-width: 4px;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(13, 110, 253, 0.08);
+  color: var(--shop-primary-dark);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* ===============================
+   10. Таблица характеристик (product.html)
+   =============================== */
+.table th[scope="row"] {
+  width: 40%;
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+/* ===============================
+   11. Breadcrumb
+   =============================== */
+.breadcrumb {
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   12. Footer
+   =============================== */
+footer a {
+  transition: opacity var(--shop-transition);
+}
+
+footer a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
 }
